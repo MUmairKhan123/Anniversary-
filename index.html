@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif;}
+body{
+  min-height:100vh;
+  background: 
+    linear-gradient(rgba(255,182,193,0.5), rgba(255,105,180,0.5)),
+    url('https://wallpapers.com/images/hd/anniversary-background-midqlweoxg3tnpip.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* Confetti Papers */
+.confetti{
+  position:fixed;
+  bottom:0;
+  width:10px;
+  height:15px;
+  opacity:0.9;
+  pointer-events:none;
+  z-index:9999;
+  animation:flyUp 4s linear forwards;
+}
+@keyframes flyUp{0%{transform:translateY(0) rotate(0deg);}100%{transform:translateY(-110vh) rotate(720deg);}}
+
+.container{width:100%;padding:20px;}
+button{padding:15px 30px;font-size:18px;border:none;border-radius:30px;cursor:pointer;transition:0.3s;}
+.open-btn{background:#fff;color:#ff4e50;}
+.section{display:none;margin-top:100px;}
+h1,h2{color:#fff;margin-bottom:20px;}
+.btns{margin-top:20px;position:relative;text-align:center;}
+.yes{background:#00ff99;margin-right:15px;}
+.no{background:#ff3333;position:absolute;}
+
+
+/* CARD */
+.card {
+  width: 98%;                /* full width */
+  max-width: 650px;          /* max width */
+  min-height: 700px;         /* desktop default height */
+  perspective: 1000px;
+  cursor: pointer;
+  margin: 40px auto;
+  position: relative;
+}
+
+.card-front, .card-back {
+  width: 100%;
+  min-height: 700px;
+  border-radius: 20px;
+  color: #fff;
+  text-align: center;
+  position: absolute;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+  font-family: 'Arial', sans-serif;
+  overflow-wrap: break-word;
+  overflow-y: hidden;          /* front hidden */
+}
+
+.card-front {
+  background: linear-gradient(135deg, #ff758c, #ff9a9e);
+  font-size: 1.4rem;
+}
+
+.card {
+  width: 98%;                /* full width */
+  max-width: 650px;          /* max width */
+  min-height: 700px;         /* desktop default height */
+  perspective: 1000px;
+  cursor: pointer;
+  margin: 40px auto;
+  position: relative;
+}
+
+.card-front, .card-back {
+  width: 100%;
+  min-height: 700px;
+  border-radius: 20px;
+  color: #fff;
+  text-align: center;
+  position: absolute;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+  font-family: 'Arial', sans-serif;
+  overflow-wrap: break-word;
+  overflow-y: hidden;          /* front hidden */
+}
+.card {
+  width: 95%;
+  max-width: 700px;
+  margin: 40px auto;
+  perspective: 1000px;
+  cursor: pointer;
+  position: relative;
+}
+
+.card-front, .card-back {
+  width: 100%;
+  border-radius: 20px;
+  color: #fff;
+  text-align: center;
+  position: absolute;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 35px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+  overflow-wrap: break-word;
+}
+
+.card-front {
+  background: linear-gradient(135deg, #ff758c, #ff9a9e);
+  font-size: 1.4rem;
+}
+
+.card-back {
+  background: linear-gradient(135deg, #ff9a9e, #ffc1cc);
+  transform: rotateY(180deg);
+  overflow-y: auto;
+  font-size: 1.2rem;
+  line-height: 1.9;
+  max-height: 90vh;  /* dynamic height based on viewport */
+  padding-bottom: 40px;
+}
+
+.card.open .card-front {
+  transform: rotateY(180deg);
+  transition: transform 0.8s;
+}
+
+.card.open .card-back {
+  transform: rotateY(0deg);
+  transition: transform 0.8s;
+}
+
+.card-back p, .card-back h2, .card-back h1 {
+  margin-bottom: 16px;
+}
+
+/* Scrollbar */
+.card-back::-webkit-scrollbar { width: 8px; }
+.card-back::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.7);
+  border-radius: 5px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .card-front, .card-back {
+    padding: 25px;
+    font-size: 1.2rem;
+    line-height: 1.8;
+  }
+  .card-back { max-height: 80vh; }
+  .card-front { font-size: 1.3rem; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .card-front, .card-back {
+    padding: 20px;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .card-back { max-height: 75vh; }
+  .card-front { font-size: 1.1rem; }
+}
+
+.final{
+  display:none;
+  height:100vh;
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  background: 
+    linear-gradient(rgba(255,182,193,0.5), rgba(255,105,180,0.5)),
+    url('https://wallpapers.com/images/hd/anniversary-background-midqlweoxg3tnpip.jpg') no-repeat center center fixed;
+  justify-content:flex-start;   /* top align so card visible */
+  align-items:center;
+  flex-direction:column;
+  overflow-y:auto;             /* scroll if content large */
+  padding-top:60px;            /* top spacing for h1 */
+  box-sizing:border-box;
+}
+
+.final h1{
+  font-size:40px;
+  color:#fff;
+  margin-bottom:20px;
+  text-align:center;
+  z-index:1;
+}
+
+.emoji{
+  font-size:60px;
+  animation:float 3s infinite;
+  margin-bottom:20px;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+  100%{transform:translateY(0);}
+}
+
+.bg span,.open-bg span{
+  position:fixed;
+  bottom:-50px;
+  font-size:25px;
+  animation:rise 5s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes rise{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Love Note Card */
+.love-note-card {
+  width: 95%;
+  max-width: 650px;
+  margin: 20px auto;
+  perspective: 1000px;
+  cursor: pointer;
+  min-height: 650px;
+  position: relative;
+}
+
+.love-note-card .card-front,
+.love-note-card .card-back {
+    width: 100%;
+    min-height: 650px;
+    border-radius: 20px;
+    color: #fff;
+    text-align: center;
+    position: absolute;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    flex-direction: column;
+    overflow-wrap: break-word;
+    background: linear-gradient(135deg, #ff758c, #ff9a9e);
+}
+
+.love-note-card .card-back {
+    background: linear-gradient(135deg, #ff9a9e, #ffc1cc);
+    transform: rotateY(180deg);
+    overflow-y: auto;
+    max-height: 80vh;
+    padding-bottom: 40px;
+    font-size: 1.15rem;
+    line-height: 1.8;
+}
+
+.love-note-card.open .card-front { 
+    transform: rotateY(180deg); 
+    transition: transform 0.8s; 
+}
+.love-note-card.open .card-back { 
+    transform: rotateY(0deg); 
+    transition: transform 0.8s; 
+}
+
+.love-note-card .card-back p, 
+.love-note-card .card-back h2, 
+.love-note-card .card-back h1 {
+    margin-bottom: 16px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .love-note-card {
+    min-height: 600px;
+  }
+  .love-note-card .card-front,
+  .love-note-card .card-back {
+    min-height: 600px;
+    padding: 30px;
+  }
+  .love-note-card .card-back {
+    max-height: 75vh;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 768px) {
+  .final{
+    padding-top:40px;
+  }
+  .love-note-card {
+    min-height: 650px;
+  }
+  .love-note-card .card-front,
+  .love-note-card .card-back {
+    min-height: 650px;
+    padding: 25px;
+  }
+  .love-note-card .card-back {
+    max-height: 70vh;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 480px) {
+  .final{
+    padding-top:30px;
+  }
+  .love-note-card {
+    min-height: 750px;
+  }
+  .love-note-card .card-front,
+  .love-note-card .card-back {
+    min-height: 750px;
+    padding: 20px;
+  }
+  .love-note-card .card-back {
+    max-height: 65vh;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <button class="open-btn" onclick="openWish()">Open It ❤️</button>
+  <div class="open-bg" id="openBg"></div>
+
+  <div class="section" id="anniversary">
+      <h1 id="annivText"></h1>
+      <p style="color:white;font-size:18px;line-height:1.6;">
+      <h2>Mera Pyar ❤️</h2>
+      
+      </p>
+  </div>
+
+ <div class="section" id="proposal">
+  <div class="card" id="loveCard">
+    <div class="card-front">
+      <h2>Click to Open 💖</h2>
+    </div>
+    <div class="card">
+  <div class="card-front">
+    <h2>Mera Pyar ❤️</h2>
+    <p>
+      Jab se ap meri zindagi me aayi ho, har din ek nayi khushi aur umeed le kar aata hai. 
+      Ap meri muskaan ho, meri har chhoti khushi ka sabab ho, aur meri duniya ka sabse 
+      khoobsurat hissa ho.
+    </p>
+    <p>
+      Mujhe har pal apky saath bitana hai, apki hansi sunna hai, aur apki aankhon me 
+      apni duniya basani hai. Ap meri zindagi ki wo roshni ho jo andheron me bhi 
+      raasta dikhati hai.
+    </p>
+  </div>
+
+  <div class="card-back">
+    <p>
+      Aaj, main apsy sirf ek hi chaz mangta hoon — kya ap meri zindagi ki humsafar banogi?
+      Kya ap mere saath zindagi bhar ka safar chalogi?
+    </p>
+    <p>
+      Apki haan meri duniya ko poora kar degi ❤️  
+      Aur main wada karta hoon, apko har din pyar, izzat aur khushi dunga hamesha apko.
+    </p>
+    <h1>Will You Marry Me💍</h1>
+  </div>
+</div>
+
+  </div>
+
+  <div class="btns">
+    <button class="yes" onclick="yesClick()">YES 😍</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">NO 🙈</button>
+  </div>
+</div>
+
+</div>
+<div class="final" id="final">
+    <h1>I Love You 🤗💖💋</h1>
+    <div class="emoji">🤗💖💋</div>
+
+    <!-- Love Card -->
+    <div class="love-note-card" id="finalLoveCard">
+        <div class="card-front">
+            <h2>Click to Open 💖</h2>
+        </div>
+        <div class="card-back" id="finalLoveBack">
+            <h2>Meri Mohabbat</h2>
+            <p>
+                Ap meri zindagi me ek aisi roshni ho jo har andhera mita deti hai. Apki muskaan meri duniya ka sabse pyara hissa hai, aur apki aankhon me main apni duniya dekh sakta hoon.
+            </p>
+            <p>
+                Jab se ap zindagi mai ae ho, har pal mere liye jaise ek nayi khushi aur sapne ka shuruaat hai. Main chahta hoon ke apky saath har din ek nayi kahani likhun pyar bhari, hasi bhari, aur sirf hum dono ki.
+            </p>
+            <p>
+                Ap meri dhadkan ho, meri har dua ka jawab ho, aur meri zindagi ki sabse khoobsurat sachai. Apky saath bitaye har lamhe ke liye main hamesha shukr guzar rahunga, aur har pal apko sirf pyar dene ka wada karta hoon. ❤️
+            </p>
+            <p>Ap meri ho, aur main hamesha tumhara rahunga.</p>
+            <h1>I Love You 💖💋</h1>
+        </div>
+    </div>
+</div>
+
+
+<div class="bg" id="bg"></div>
+
+<script>
+// Floating hearts behind Open It
+function openHearts(){
+  const bg = document.getElementById("openBg");
+  setInterval(()=>{
+    const span = document.createElement("span");
+    span.innerHTML = "❤️";
+    span.style.left = Math.random()*100 + "%";
+    bg.appendChild(span);
+    setTimeout(()=>span.remove(),5000);
+  },400);
+}
+openHearts();
+
+// Open Wish + Anniversary fade-in
+function openWish(){
+  document.querySelector('.open-btn').style.display='none';
+  document.getElementById('anniversary').style.display='block';
+  
+  const annivText = "🎉 Happy Anniversary My Love 🎉";
+  let i=0;
+  function typeAnniv(){
+    if(i<annivText.length){
+      document.getElementById('annivText').textContent += annivText.charAt(i);
+      i++;
+      setTimeout(typeAnniv,80);
+    }
+  }
+  typeAnniv();
+  setTimeout(()=>{document.getElementById('proposal').style.display='block';},3000);
+}
+
+// YES click
+function yesClick(){
+  document.getElementById('final').style.display='flex';
+  createBg();
+  celebrateConfetti();
+}
+
+// Floating hearts + kisses for YES
+function createBg(){
+  const bg=document.getElementById('bg');
+  setInterval(()=>{
+    const span=document.createElement('span');
+    span.innerHTML = Math.random()>0.5?'❤️':'💋';
+    span.style.left = Math.random()*100 + "%";
+    bg.appendChild(span);
+    setTimeout(()=>span.remove(),6000);
+  },300);
+}
+
+// NO button hover animation
+let noHoverCount=0;
+function moveNo(){
+  const btn=document.getElementById('noBtn');
+  btn.style.position="fixed";
+  const step=noHoverCount % 3;
+  if(step===0){btn.style.top="20px";btn.style.right="20px";btn.style.left="auto";btn.style.bottom="auto";btn.innerText="Soch lo 🤧";}
+  else if(step===1){btn.style.bottom="20px";btn.style.left="20px";btn.style.top="auto";btn.style.right="auto";btn.innerText="Tobara socho 😭";}
+  else if(step===2){btn.style.bottom="20px";btn.style.right="20px";btn.style.left="auto";btn.style.top="auto";btn.innerText="Nhi na bhaee 🥺";}
+  noHoverCount++;
+}
+
+// Confetti effect from bottom on YES click
+function celebrateConfetti(){
+    const colors = ["#ff4d6d","#ffeb3b","#00ff99","#00d4ff","#ff7eb3"];
+    const count = 100; 
+    for(let i=0;i<count;i++){
+        const conf = document.createElement("div");
+        conf.classList.add("confetti");
+        conf.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+        conf.style.left = Math.random()*100 + "vw";
+        conf.style.animationDelay = Math.random()*2 + "s";
+        conf.style.transform = `rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(conf);
+        setTimeout(()=>conf.remove(),4000);
+    }
+}
+
+// Flip card + animate paragraphs
+const card = document.getElementById("loveCard");
+const cardBack = document.getElementById("loveNoteCard");
+
+card.addEventListener("click", () => {
+  card.classList.add("open");             // Flip card
+  cardBack.classList.remove("hidden");    // Show back text
+
+  // Animate each paragraph/h2/h1
+  const paragraphs = cardBack.querySelectorAll("p, h2, h1");
+  paragraphs.forEach((p, index)=>{
+    setTimeout(()=>{
+      p.style.opacity = 1;
+      p.style.transform = "translateY(0)";
+    }, index*400); // staggered animation
+  });
+});
+
+// YES click shows I Love You + card
+function yesClick(){
+    document.getElementById('final').style.display='flex';
+    createBg();       // hearts + kisses
+    celebrateConfetti(); // confetti
+}
+
+// Love Note Card flip on click
+// Final love card flip & animate
+const finalCard = document.getElementById("finalLoveCard");
+const finalBack = document.getElementById("finalLoveBack");
+
+finalCard.addEventListener("click", () => {
+    // Flip card
+    finalCard.classList.add("open");
+
+    // Animate paragraphs one by one
+    const paragraphs = finalBack.querySelectorAll("p, h1, h2");
+    paragraphs.forEach((p, index) => {
+        setTimeout(() => {
+            p.style.opacity = 1;
+            p.style.transform = "translateY(0)";
+        }, index * 400); // stagger animation
+    });
+});
+
+
+</script>
+</body>
+</html>
